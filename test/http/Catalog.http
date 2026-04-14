@@ -1,0 +1,171 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### KnowledgeArticle
+# @name KnowledgeArticle_GET
+GET {{server}}/odata/v4/catalog/KnowledgeArticle
+Authorization: Basic {{username}}:{{password}}
+
+
+### KnowledgeArticle
+# @name KnowledgeArticle_POST
+POST {{server}}/odata/v4/catalog/KnowledgeArticle
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "16778473-8489-4285-9b98-b6540899fa2f",
+  "title": "title-16778473",
+  "content": "content-16778473",
+  "category": "category-16778473"
+}
+
+
+### KnowledgeArticle
+# @name KnowledgeArticle_PATCH
+PATCH {{server}}/odata/v4/catalog/KnowledgeArticle/16778473-8489-4285-9b98-b6540899fa2f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "16778473-8489-4285-9b98-b6540899fa2f",
+  "title": "title-16778473",
+  "content": "content-16778473",
+  "category": "category-16778473"
+}
+
+
+### KnowledgeArticle
+# @name KnowledgeArticle_DELETE
+DELETE {{server}}/odata/v4/catalog/KnowledgeArticle/16778473-8489-4285-9b98-b6540899fa2f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Conversation
+# @name Conversation_GET
+GET {{server}}/odata/v4/catalog/Conversation
+Authorization: Basic {{username}}:{{password}}
+
+
+### Conversation
+# @name Conversation_POST
+POST {{server}}/odata/v4/catalog/Conversation
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "28535183-c7e6-417b-9743-011d108db78d",
+  "title": "title-28535183",
+  "createdAt": "2021-10-09T00:00:00.000Z",
+  "createdBy": "createdBy.gzlvz@example.org",
+  "messages": [
+    {
+      "ID": "18006776-01e3-4f91-9f59-10fdf624b44a",
+      "role": "role-18006776",
+      "content": "content-18006776",
+      "createdAt": "2007-04-05T00:00:00.000Z",
+      "tokenCount": 47
+    },
+    {
+      "ID": "18006777-19ac-41ab-b6f4-7bc6131fde04",
+      "role": "role-18006777",
+      "content": "content-18006777",
+      "createdAt": "2012-06-30T00:00:00.000Z",
+      "tokenCount": 61
+    }
+  ]
+}
+
+
+### Conversation
+# @name Conversation_PATCH
+PATCH {{server}}/odata/v4/catalog/Conversation/28535183-c7e6-417b-9743-011d108db78d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "28535183-c7e6-417b-9743-011d108db78d",
+  "title": "title-28535183",
+  "createdAt": "2021-10-09T00:00:00.000Z",
+  "createdBy": "createdBy.gzlvz@example.org",
+  "messages": [
+    {
+      "ID": "18006776-01e3-4f91-9f59-10fdf624b44a",
+      "role": "role-18006776",
+      "content": "content-18006776",
+      "createdAt": "2007-04-05T00:00:00.000Z",
+      "tokenCount": 47
+    },
+    {
+      "ID": "18006777-19ac-41ab-b6f4-7bc6131fde04",
+      "role": "role-18006777",
+      "content": "content-18006777",
+      "createdAt": "2012-06-30T00:00:00.000Z",
+      "tokenCount": 61
+    }
+  ]
+}
+
+
+### Conversation
+# @name Conversation_DELETE
+DELETE {{server}}/odata/v4/catalog/Conversation/28535183-c7e6-417b-9743-011d108db78d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Message
+# @name Message_GET
+GET {{server}}/odata/v4/catalog/Message
+Authorization: Basic {{username}}:{{password}}
+
+
+### Message
+# @name Message_POST
+POST {{server}}/odata/v4/catalog/Message
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "18006776-01e3-4f91-9f59-10fdf624b44a",
+  "role": "role-18006776",
+  "content": "content-18006776",
+  "createdAt": "2007-04-05T00:00:00.000Z",
+  "tokenCount": 47
+}
+
+
+### Message
+# @name Message_PATCH
+PATCH {{server}}/odata/v4/catalog/Message/18006776-01e3-4f91-9f59-10fdf624b44a
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "18006776-01e3-4f91-9f59-10fdf624b44a",
+  "role": "role-18006776",
+  "content": "content-18006776",
+  "createdAt": "2007-04-05T00:00:00.000Z",
+  "tokenCount": 47
+}
+
+
+### Message
+# @name Message_DELETE
+DELETE {{server}}/odata/v4/catalog/Message/18006776-01e3-4f91-9f59-10fdf624b44a
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### search
+# @name search_POST
+POST {{server}}/odata/v4/catalog/search
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "query": "SBPA"
+}
