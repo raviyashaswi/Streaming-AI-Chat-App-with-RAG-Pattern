@@ -1,1 +1,39 @@
 ID,conversation_ID,role,content,createdAt,tokenCount
+"e4622b02-6e12-4bec-833f-f45ebebb5614","71387c11-a382-4d98-b0a0-bf8ee6472bfe","user","Hi","2026-04-15 10:38:51.028000000",
+"f08e4d6a-62ac-4938-8702-397749f13c9c","71387c11-a382-4d98-b0a0-bf8ee6472bfe","assistant","I cannot answer this based on the provided context.","2026-04-15 10:38:51.028000000","447"
+"24749aca-7f11-46be-a5dc-e56843a1ca09","71387c11-a382-4d98-b0a0-bf8ee6472bfe","user","CAP","2026-04-15 10:39:11.466000000",
+"4010815c-463c-4750-82bf-edcaeb4590dd","71387c11-a382-4d98-b0a0-bf8ee6472bfe","assistant","I cannot answer this based on the provided context.","2026-04-15 10:39:11.466000000","231"
+"3a98fff5-0897-4589-8cd8-a7874e4749f6","71387c11-a382-4d98-b0a0-bf8ee6472bfe","user","CAP","2026-04-15 10:44:36.377000000",
+"e44381e0-b925-4f80-9dd2-5052911eec60","71387c11-a382-4d98-b0a0-bf8ee6472bfe","user","CAP","2026-04-15 10:59:00.119000000",
+"0fa862c6-d6be-45ae-8231-8c495c87f0b9","71387c11-a382-4d98-b0a0-bf8ee6472bfe","assistant","**CAP (SAP Cloud Application Programming Model)** is a framework that helps developers build enterprise‑grade services and applications on SAP BTP. It provides a “golden path” of best practices and out‑of‑the‑box solutions, allowing teams to focus on business logic rather than boilerplate code. Key aspects include:
+
+- **Core Data Services (CDS)** – the universal modeling language for domain models, services, and UI annotations.  
+- **Automatic handling of database interactions and OData protocol specifics** – so developers can skip low‑level plumbing.  
+- **Multi‑language support** – works with both Java and Node.js, letting teams use existing skill sets.  
+- **Native integration with BTP services** – such as SAP HANA Cloud, SAP Event Mesh, and SAP XSUAA, enabling robust, scalable, and secure cloud‑native architectures.  
+- **Built‑in event‑driven capabilities** – events are first‑class citizens; services can emit and listen to custom events, and when combined with Event Mesh","2026-04-15 10:59:00.119000000","1138"
+"cc1d4f87-d84a-475b-a16b-e3a0b9113597","71387c11-a382-4d98-b0a0-bf8ee6472bfe","user","What is SBPA??","2026-04-15 11:00:30.052000000",
+"c4767e22-7c45-40d7-9847-a42abfd97830","71387c11-a382-4d98-b0a0-bf8ee6472bfe","assistant","I cannot answer this based on the provided context.","2026-04-15 11:00:30.052000000","799"
+"d63a1757-a061-4615-8233-36a40d7de592","71387c11-a382-4d98-b0a0-bf8ee6472bfe","user","Explain me about SBPA??","2026-04-15 11:05:53.580000000",
+"76547f9d-ffcd-47dc-a41a-bc03f7a95b31","71387c11-a382-4d98-b0a0-bf8ee6472bfe","assistant","I cannot answer this based on the provided context.","2026-04-15 11:05:53.580000000","1002"
+"356fd6dc-ca8d-4f9a-afe4-7b3a4fba769f","71387c11-a382-4d98-b0a0-bf8ee6472bfe","user","Explain me about SBPA??","2026-04-15 11:12:23.806000000",
+"7aa00d2d-36b1-46ef-a460-77cfc891ee30","71387c11-a382-4d98-b0a0-bf8ee6472bfe","assistant","**SAP Build Process Automation (SBPA)** is a no‑code/low‑code service on SAP Business Technology Platform (BTP) that lets you design, run, and manage end‑to‑end business processes without writing extensive code.  
+
+Key points from the provided context:
+
+| Feature | What it does | Why it matters |
+|---------|--------------|----------------|
+| **Drag‑and‑drop workflow designer** | Lets users create process flows visually, add approval steps, and route tasks based on dynamic business rules. | Lowers the barrier to process automation, making it accessible to both business users and IT. |
+| **Task automation & decision management** | Combines workflow steps, automated tasks, and decision logic (via decision tables or text‑based rules). | Keeps business logic separate from application code, enabling real‑time updates without redeployment. |
+| **Robotic Process Automation (RPA)** | Deploy software bots to handle repetitive tasks—e.g., extracting data from emails, entering data into legacy systems, ","2026-04-15 11:12:23.806000000","1217"
+"099935d2-e217-4f0d-98c9-8db7198fcb5e","71387c11-a382-4d98-b0a0-bf8ee6472bfe","user","Why do we use CAP","2026-04-15 11:12:45.349000000",
+"76b32d4a-3dd7-4320-92d1-f701158d0d1f","71387c11-a382-4d98-b0a0-bf8ee6472bfe","assistant","**Why we use SAP CAP**
+
+*CAP (Cloud Application Programming Model) is the “golden path” for building modern, cloud‑native services on SAP BTP. It brings several concrete benefits that make development faster, safer, and more scalable:**
+
+| What CAP provides | Why it matters |
+|-------------------|----------------|
+| **Unified modeling language (CDS)** | You can describe your data model, service endpoints, and UI hints in a single, declarative language. This removes the need for boiler‑plate code and keeps the focus on business logic. |
+| **Automatic handling of database & OData** | CAP takes care of CRUD operations, OData protocol details, and even complex joins. Your code only contains business rules, not repetitive persistence code. |
+| **Multi‑language support (Java & Node.js)** | Teams can pick the language they’re comfortable with while still following the same architectural patterns and tooling. |
+| **Built‑in integration with BTP services** | CAP natively talks to SAP HANA Cloud, SAP Even","2026-04-15 11:12:45.349000000","1745"

@@ -4,29 +4,45 @@
   "dependencies": {
     "@cap-js/hana": "^2",
     "@sap/cds": "^9",
-    "@sap/xssec": "^4"
+    "@sap/xssec": "^4",
+    "groq-sdk": "^1.1.2"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
-    "@sap/cds-dk": "^9"
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "eslint": "^10.2.1",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-streamingaichatappui": "cds watch --open com.candy.app.streamingaichatappui/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy StreamingAIChatApp --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
   },
   "private": true,
   "cds": {
     "requires": {
       "[hybrid]": {
-        "db":{"pool": {
-        "acquireTimeoutMillis": 30000,
-        "max": 20
-      }
-    }
+        "db": {
+          "pool": {
+            "acquireTimeoutMillis": 30000,
+            "max": 20
+          }
+        }
       },
       "[production]": {
         "auth": "xsuaa",
-        "db":"hana"
+        "db": "hana"
       }
     }
-  }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/streamingaichatappui"
+  ]
 }

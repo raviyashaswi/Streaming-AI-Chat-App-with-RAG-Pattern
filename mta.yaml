@@ -1,40 +1,85 @@
 _schema-version: 3.3.0
 ID: StreamingAIChatApp
+description: A simple CAP project.
 version: 1.0.0
-description: "A simple CAP project."
-parameters:
-  enable-parallel-deployments: true
-build-parameters:
-  before-all:
-    - builder: custom
-      commands:
-        - npm ci
-        - npx cds build --production
 modules:
   - name: StreamingAIChatApp-srv
     type: nodejs
     path: gen/srv
-    parameters:
-      instances: 1
-      buildpack: nodejs_buildpack
-    build-parameters:
-      builder: npm-ci
-    provides:
-      - name: srv-api # required by consumers of CAP services (e.g. approuter)
-        properties:
-          srv-url: ${default-url}
     requires:
       - name: StreamingAIChatApp-db
       - name: StreamingAIChatApp-auth
-
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+    build-parameters:
+      builder: npm-ci
   - name: StreamingAIChatApp-db-deployer
     type: hdb
     path: gen/db
-    parameters:
-      buildpack: nodejs_buildpack
     requires:
       - name: StreamingAIChatApp-db
-
+    parameters:
+      buildpack: nodejs_buildpack
+  - name: StreamingAIChatApp-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: StreamingAIChatApp-destination-service
+        parameters:
+          content-target: true
+      - name: StreamingAIChatApp_html_repo_host
+        parameters:
+          service-key:
+            name: StreamingAIChatApp_html_repo_host-key
+      - name: StreamingAIChatApp-auth
+        parameters:
+          service-key:
+            name: StreamingAIChatApp-auth-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: ChatAppRouter_StreamingAIChatApp_html_repo_host
+              ServiceInstanceName: StreamingAIChatApp-html5-app-host-service
+              ServiceKeyName: StreamingAIChatApp_html_repo_host-key
+              sap.cloud.service: ChatAppRouter
+            - Authentication: OAuth2UserTokenExchange
+              Name: ChatAppRouter_StreamingAIChatApp_auth
+              ServiceInstanceName: StreamingAIChatApp-auth
+              ServiceKeyName: StreamingAIChatApp-auth-key
+              sap.cloud.service: ChatAppRouter
+          existing_destinations_policy: ignore
+    build-parameters:
+      no-source: true
+  - name: StreamingAIChatApp-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: StreamingAIChatApp_html_repo_host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - comcandyappstreamingaichatappui.zip
+          name: comcandyappstreamingaichatappui
+          target-path: resources/
+  - name: comcandyappstreamingaichatappui
+    type: html5
+    path: app/streamingaichatappui
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms:
+        []
 resources:
   - name: StreamingAIChatApp-db
     type: com.sap.xs.hdi-container
@@ -44,13 +89,55 @@ resources:
   - name: StreamingAIChatApp-auth
     type: org.cloudfoundry.managed-service
     parameters:
-      service: xsuaa
-      service-plan: application
-      path: ./xs-security.json
       config:
-        xsappname: StreamingAIChatApp-${org}-${space}
-        tenant-mode: dedicated
         oauth2-configuration:
           credential-types:
-            - "binding-secret"
-            - "x509"
+            - binding-secret
+            - x509
+        tenant-mode: dedicated
+        xsappname: StreamingAIChatApp-${org}-${space}
+      path: ./xs-security.json
+      service: xsuaa
+      service-plan: application
+  - name: StreamingAIChatApp-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            destinations:
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+              - Authentication: NoAuthentication
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+                Name: srv-api
+                ProxyType: Internet
+                Type: HTTP
+                URL: ~{srv-api/srv-url}
+            existing_destinations_policy: update
+        version: 1.0.0
+      service: destination
+      service-name: StreamingAIChatApp-destination-service
+      service-plan: lite
+    requires:
+      - name: srv-api
+  - name: StreamingAIChatApp_html_repo_host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: StreamingAIChatApp-html5-app-host-service
+      service-plan: app-host
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production

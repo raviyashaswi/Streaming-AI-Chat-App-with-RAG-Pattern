@@ -1,5 +1,5 @@
 {
-  "xsappname": "StreamingAIChatApp",
+  "xsappname": "streamingaichatapp",
   "tenant-mode": "dedicated",
   "description": "Security profile of called application",
   "scopes": [

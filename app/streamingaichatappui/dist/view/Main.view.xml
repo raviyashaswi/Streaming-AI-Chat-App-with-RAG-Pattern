@@ -1,0 +1,92 @@
+<mvc:View controllerName="com.candy.app.streamingaichatappui.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core" displayBlock="true">
+
+    <tnt:ToolPage id="toolPage">
+        <tnt:header>
+            <tnt:ToolHeader id="_IDGenToolHeader">
+                <Button id="_IDGenButton1" icon="sap-icon://menu2" type="Transparent" press="onSideNavButtonPress">
+                    <layoutData>
+                        <OverflowToolbarLayoutData id="_IDGenOverflowToolbarLayoutData" priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Title id="_IDGenTitle" text="CandyAssist" />
+            </tnt:ToolHeader>
+        </tnt:header>
+
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation" itemSelect="onConversationSelect">
+                <tnt:fixedItem>
+                    <tnt:NavigationList id="_IDGenNavigationList">
+                        <tnt:NavigationListItem id="_IDGenNavigationListItem" text="New Chat" icon="sap-icon://add" key="NEW_CHAT" />
+                    </tnt:NavigationList>
+                </tnt:fixedItem>
+
+                <tnt:NavigationList id="_IDGenNavigationList1" items="{/Conversation}">
+                    <tnt:NavigationListItem id="_IDGenNavigationListItem1" text="{title}" key="{ID}" icon="sap-icon://discussion" />
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <tnt:mainContents>
+            <NavContainer id="navContainer">
+                <pages>
+                    <Page id="chatPage" showHeader="true" >
+                        <customHeader>
+                            <Toolbar id="_IDGenToolbar">
+                                <Title id="_IDGenTitle1" text="{= ${appView>/currentConversationTitle} || 'New Chat' }" class="sapUiSmallMarginBegin" />
+                                <ToolbarSpacer id="_IDGenToolbarSpacer" />
+                                <Button id="_IDGenButton" icon="sap-icon://delete" type="Transparent" press=".onDeleteConversation" tooltip="Delete Chat" visible="{= ${appView>/currentConversationId} !== null }" />
+                            </Toolbar>
+                        </customHeader>
+
+                        <content>
+                            <VBox id="_IDGenVBox" renderType="Bare" height="100%" justifyContent="SpaceBetween">
+
+                                <ScrollContainer id="chatScroll" vertical="true" height="85vh" width="100%" class="sapUiSmallMargin">
+
+                                    <VBox id="welcomePage" width="100%" height="80%" justifyContent="Center" alignItems="Center">
+                                        <Avatar id="_IDGenAvatar" src="sap-icon://lightbulb" displaySize="XL" backgroundColor="Accent6" class="sapUiMediumMarginBottom"/>
+                                        <Title id="_IDGenTitle2" text="Welcome to CandyAssist 👋" level="H1" titleStyle="H2" />
+                                        <Text id="_IDGenText" text="Your intelligent SAP BTP companion. Ask a question below to get started." class="sapUiSmallMarginTop" />
+                                    </VBox>
+
+                                    <VBox id="chatContainer" width="100%" />
+
+                                    <HBox id="typingIndicator" visible="false" class="sapUiSmallMargin">
+                                        <BusyIndicator id="_IDGenBusyIndicator" size="1.6rem" class="sapUiMediumMarginBegin" />
+                                    </HBox>
+                                </ScrollContainer>
+
+                                <HBox id="_IDGenHBox" width="98%" class="sapUiSmallMargin">
+                                    <FeedInput id="chatInput" showIcon="false" post="onPost" placeholder="Ask a SAP question...">
+                                        <layoutData>
+                                            <FlexItemData id="_IDGenFlexItemData1" growFactor="1" />
+                                        </layoutData>
+                                    </FeedInput>
+                                </HBox>
+
+                            </VBox>
+                        </content>
+                    </Page>
+                </pages>
+            </NavContainer>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+
+    <!-- <Dialog id="createDialog" title="Create Conversation" draggable="true" resizable="true">
+        <VBox id="_IDGenVBox1" class="sapUiSmallMargin">
+            <Label id="_IDGenLabel" text="Title" />
+            <Input id="titleInput" placeholder="Enter title..." submit=".onCreateConfirm"/>
+        </VBox>
+        <beginButton>
+            <Button id="_IDGenButton2" text="Create" type="Emphasized" press=".onCreateConfirm" />
+        </beginButton>
+        <endButton>
+            <Button id="_IDGenButton3" text="Cancel" press=".onCreateCancel" />
+        </endButton>
+    </Dialog> -->
+
+</mvc:View>
